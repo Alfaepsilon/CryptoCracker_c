@@ -1,12 +1,12 @@
 #include <stdio.h>
 #include <gmp.h>
-#include "Miscellaneous.h"
+#include "Helpers.h"
 #include <stdint.h>
 #include <stdbool.h>
 
 
 bool MillerRabin(mpz_t X) {
-    short witnesses[6] = { 2, 3, 5, 7, 11, 13 }; //Can try more potential MillerRabin witnesses but should be enough
+    short witnesses[16] = { 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53 }; //Can try more potential MillerRabin witnesses but should be enough
     for(short l = 0; l < (sizeof(witnesses) / sizeof(witnesses[0])); l++){
         if(mpz_cmp_ui(X, witnesses[l]) == 0) return false;
     }
